@@ -39,7 +39,7 @@ The workflow authenticates to GHCR with the repository’s built-in
 development branch (`master`) built with GCC AddressSanitizer, debug symbols
 and frame pointers. Headers, the shared library and pkg-config metadata live
 under `/opt/libssh`. Debug symbols refer to sources included in `/usr/src/libssh`.
-The published Linux/amd64 image includes Rust 1.100.0 for the ssh-client-tester adapter.
+The published Linux/amd64 image includes a Rust toolchain for the ssh-client-tester adapter.
 
 The workflow resolves upstream to an exact commit on pushes affecting the
 image and on manual dispatch. It tests a dynamically linked client
@@ -61,7 +61,7 @@ Link native clients with `-fsanitize=address`. For Rust test executables,
 
 The OpenSSH image contains a snapshot of OpenSSH Portable's development
 branch (`master`). The Linux/amd64 image includes
-Rust 1.100.0, Clang's symbolizer, and the unstripped `ssh`, `scp` and
+a Rust toolchain, Clang's symbolizer, and the unstripped `ssh`, `scp` and
 `sftp` clients in `/opt/openssh/bin` on `PATH`. All three use AddressSanitizer
 and UndefinedBehaviorSanitizer with fatal findings. Their built-in defaults
 disable leak checking and abort on errors even with an empty environment.

@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM rust:1.100.0-slim-bookworm
+FROM rust:1.100.1-slim-trixie
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
@@ -19,9 +19,9 @@ C
 
 ARG OPENSSH_REVISION
 # Bump when a changed recipe or base image should rebuild the same snapshot.
-ARG IMAGE_REVISION=1
-# A fixed executable address keeps Clang 14's ASan shadow mapping available
-# on Linux hosts with high-entropy ASLR.
+ARG IMAGE_REVISION=2
+# A fixed executable address keeps the ASan shadow mapping available on
+# Linux hosts with high-entropy ASLR.
 RUN set -eu; \
     test -n "$OPENSSH_REVISION"; \
     git init -q /usr/src/openssh; \
